@@ -25,14 +25,14 @@ public class Battleship {
             hasLost = checkLoss(userBoard);
         }
         if (hasWon)
-            System.out.println("Won!");
+            System.out.println("You won!");
         else
-            System.out.println("Lost!");
+            System.out.println("You lost!");
     }
 
     public static void printBoardsHorizontally(char[][] userBoard, char[][] computerBoard) {
 
-        System.out.printf("%-25s%-25s%n", "User board", "Computer board");
+        System.out.printf("%-20s%-25s%n", "User board", "Computer board");
 
         for (int i = 0; i < userBoard.length; i++) {
 
@@ -120,7 +120,7 @@ public class Battleship {
                 System.out.print("Direction (H/V): ");
                 char direction = sc.next().toUpperCase().charAt(0);
 
-                if (canPlaceShip(board, row, col, ship, direction)) {
+                if (!canPlaceShip(board, row, col, ship, direction)) {
                     System.out.println("Invalid placement! Try again.");
                     continue;
                 }
@@ -139,19 +139,19 @@ public class Battleship {
             }
         }
     }
+
     public static boolean canPlaceShip(char[][] board, int row, int col, int ship, char direction) {
         if (direction != 'H' && direction != 'V')
-            return true;
-
-        if (row < 0 || row >= board.length ||
+            return false;
+        else if (row < 0 || row >= board.length ||
                 col < 0 || col >= board[0].length)
-            return true;
+            return false;
 
-        if (direction == 'H' && col + ship > board[0].length)
-            return true;
+        else if (direction == 'H' && col + ship > board[0].length)
+            return false;
 
-        if (direction == 'V' && row + ship > board.length)
-            return true;
+        else if (direction == 'V' && row + ship > board.length)
+            return false;
 
         for (int i = 0; i < ship; i++) {
             int currentRow = row + (direction == 'V' ? i : 0);
@@ -162,11 +162,12 @@ public class Battleship {
                             c >= 0 && c < board[0].length)
 
                         if (board[r][c] != '~')
-                            return true;
+                            return false;
         }
 
-        return false;
+        return true;
     }
+
     public static void shoot(char[][] enemyBoard, char[][] visibleBoard, Scanner sc) {
         while (true) {
             System.out.print("Enter row (0-9): ");
@@ -193,6 +194,7 @@ public class Battleship {
             }
         }
     }
+
     public static void computerShoot(char[][] playerBoard, char[][] computerShots) {
         int row;
         int col;
@@ -225,6 +227,7 @@ public class Battleship {
         }
         return hasWon;
     }
+
     public static boolean checkLoss(char[][] userBoard){
         boolean hasWon = true;
         for (int i = 0; i < userBoard.length; i++) {
